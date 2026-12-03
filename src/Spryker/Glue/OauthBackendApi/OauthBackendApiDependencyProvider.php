@@ -106,6 +106,8 @@ class OauthBackendApiDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return list<\Spryker\Glue\OauthBackendApiExtension\Dependency\Plugin\UserRequestValidationPreCheckerPluginInterface>
      */
     protected function getUserRequestValidationPreCheckerPlugins(): array

@@ -16,6 +16,10 @@
         <property name="password" type="string" description="The password for a user account, used for authentication."/>
         <property name="refreshToken" type="string"/>
         <property name="scope" type="string"/>
+        <property name="identityProvider" type="string"/>
+        <property name="code" type="string"/>
+        <property name="codeVerifier" type="string"/>
+        <property name="identityProviderRedirectUri" type="string"/>
     </transfer>
 
     <transfer name="GlueResponse">
@@ -116,6 +120,86 @@
 
     <transfer name="AuditLoggerConfigCriteria" strict="true">
         <property name="channelName" type="string" description="The name of the logging or communication channel."/>
+    </transfer>
+
+    <transfer name="IdentityProvider" strict="true">
+        <property name="name" type="string"/>
+        <property name="linkText" type="string"/>
+        <property name="redirectUris" type="string[]" singular="redirectUri"/>
+    </transfer>
+
+    <transfer name="IdentityProviderCollection" strict="true">
+        <property name="identityProviders" type="IdentityProvider[]" singular="identityProvider"/>
+    </transfer>
+
+    <transfer name="IdentityProviderCriteria" strict="true">
+        <property name="identityProviderConditions" type="IdentityProviderConditions"/>
+        <property name="sortCollection" type="Sort[]" singular="sort"/>
+        <property name="pagination" type="Pagination"/>
+    </transfer>
+
+    <transfer name="IdentityProviderConditions" strict="true">
+        <property name="names" type="string[]" singular="name"/>
+    </transfer>
+
+    <transfer name="Sort">
+    </transfer>
+
+    <transfer name="Pagination">
+    </transfer>
+
+    <transfer name="IdentityProviderAuthorizationRequest" strict="true">
+        <property name="identityProvider" type="string"/>
+        <property name="redirectUri" type="string"/>
+        <property name="codeChallenge" type="string"/>
+    </transfer>
+
+    <transfer name="IdentityProviderAuthorizationResponse" strict="true">
+        <property name="isSuccessful" type="bool"/>
+        <property name="authorizationUrl" type="string"/>
+        <property name="state" type="string"/>
+        <property name="errorCode" type="string"/>
+    </transfer>
+
+    <transfer name="OauthIdentityProviderAuthenticationRequest" strict="true">
+        <property name="identityProvider" type="string"/>
+        <property name="code" type="string"/>
+        <property name="codeVerifier" type="string"/>
+        <property name="redirectUri" type="string"/>
+        <property name="requestApplication" type="string"/>
+    </transfer>
+
+    <transfer name="OauthIdentityProviderAuthenticationResponse" strict="true">
+        <property name="isSuccessful" type="bool"/>
+        <property name="resourceOwner" type="ResourceOwner"/>
+    </transfer>
+
+    <transfer name="ResourceOwnerRequest">
+        <property name="code" type="string"/>
+        <property name="provider" type="string"/>
+        <property name="codeVerifier" type="string"/>
+        <property name="redirectUri" type="string"/>
+    </transfer>
+
+    <transfer name="ResourceOwnerResponse">
+        <property name="isSuccessful" type="bool"/>
+        <property name="resourceOwner" type="ResourceOwner"/>
+    </transfer>
+
+    <transfer name="ResourceOwner">
+    </transfer>
+
+    <transfer name="IdentityProviderAccessTokenRequest" strict="true">
+        <property name="identityProvider" type="string"/>
+        <property name="code" type="string"/>
+        <property name="codeVerifier" type="string"/>
+        <property name="redirectUri" type="string"/>
+    </transfer>
+
+    <transfer name="IdentityProviderAccessTokenResponse" strict="true">
+        <property name="isSuccessful" type="bool"/>
+        <property name="errorCode" type="string"/>
+        <property name="oauthResponse" type="OauthResponse"/>
     </transfer>
 
 </transfers>

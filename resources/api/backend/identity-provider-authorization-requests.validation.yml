@@ -1,0 +1,10 @@
+post:
+    redirectUri:
+        - NotBlank: ~
+        - Length:
+              max: 2048
+    codeChallenge:
+        - NotBlank: ~
+        - Regex:
+              pattern: '/^[A-Za-z0-9_-]{43}$/'
+              message: 'The code challenge must be a base64url-encoded SHA-256 hash (43 characters).'

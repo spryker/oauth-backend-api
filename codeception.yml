@@ -1,6 +1,7 @@
 namespace: OauthBackendApi
 include:
     - tests/SprykerTest/Glue/OauthBackendApi
+    - tests/SprykerTest/Zed/OauthBackendApi
 actor: Tester
 paths:
     tests: tests

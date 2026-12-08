@@ -1,0 +1,52 @@
+resource:
+    name: IdentityProviders
+    shortName: identity-providers
+    description: 'External identity providers that Back Office users can sign in with through the Backend API.'
+
+    paginationEnabled: false
+
+    operations:
+        - type: GetCollection
+          uriTemplate: '/identity-providers'
+          provider: Spryker\Glue\OauthBackendApi\Api\Backend\Provider\IdentityProvidersBackendProvider
+          description: 'Lists the identity providers that are enabled for the Backend API.'
+          openapiContext:
+              responses:
+                  200:
+                      description: 'Identity providers enabled for the Backend API.'
+
+        - type: Get
+          uriTemplate: '/identity-providers/{identityProvider}'
+          provider: Spryker\Glue\OauthBackendApi\Api\Backend\Provider\IdentityProvidersBackendProvider
+          description: 'Returns one identity provider that is enabled for the Backend API.'
+          uriVariables:
+              identityProvider:
+                  fromClass: IdentityProvidersBackendResource
+                  identifiers: [name]
+          openapiContext:
+              responses:
+                  200:
+                      description: 'Identity provider enabled for the Backend API.'
+                  404:
+                      description: 'The identity provider is not enabled for the Backend API (code 006).'
+                      codes:
+                          - code: '006'
+                            description: 'Identity provider not found.'
+
+    properties:
+        name:
+            type: string
+            identifier: true
+            writable: false
+            readable: true
+            description: 'Identifier of the identity provider; use it in the sign-in paths.'
+            openapiContext:
+                example: 'sso_backend_api_keycloak'
+
+        linkText:
+            type: string
+            writable: false
+            readable: true
+            description: 'Label for the sign-in button.'
+            openapiContext:
+                example: 'Sign in with Keycloak'

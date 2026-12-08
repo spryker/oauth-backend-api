@@ -1,0 +1,14 @@
+post:
+    code:
+        - NotBlank: ~
+        - Length:
+              max: 8192
+    codeVerifier:
+        - NotBlank: ~
+        - Regex:
+              pattern: '/^[A-Za-z0-9._~-]{43,128}$/'
+              message: 'The code verifier must be 43 to 128 unreserved characters (RFC 7636).'
+    redirectUri:
+        - NotBlank: ~
+        - Length:
+              max: 2048

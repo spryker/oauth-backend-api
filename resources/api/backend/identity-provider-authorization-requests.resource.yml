@@ -1,0 +1,81 @@
+resource:
+    name: IdentityProviderAuthorizationRequests
+    shortName: identity-provider-authorization-requests
+    description: 'Starts a Back Office user sign-in with an external identity provider (OAuth 2.0 authorization code flow with PKCE).'
+
+    processor: Spryker\Glue\OauthBackendApi\Api\Backend\Processor\IdentityProviderAuthorizationRequestsBackendProcessor
+    paginationEnabled: false
+
+    operations:
+        - type: Post
+          uriTemplate: '/identity-providers/{identityProvider}/authorization-requests'
+          description: 'Returns the authorization URL of the identity provider and a new state value. The frontend sends the user to the URL, then compares the state of the callback with the returned value.'
+          read: false
+          uriVariables:
+              identityProvider:
+                  fromClass: IdentityProvidersBackendResource
+                  identifiers: [name]
+          normalizationContext:
+              gen_id: false
+          openapiContext:
+              responses:
+                  201:
+                      description: 'Authorization URL created.'
+                  404:
+                      description: 'The identity provider is not enabled for the Backend API (code 006).'
+                      codes:
+                          - code: '006'
+                            description: 'Identity provider not found.'
+                  422:
+                      description: 'The redirect URI is not approved for the identity provider (code 007), or the request is invalid (code 901).'
+                      codes:
+                          - code: '007'
+                            description: 'Redirect URI is not approved for this identity provider.'
+                          - code: '901'
+                            description: 'Request validation failed.'
+
+    properties:
+        authorizationRequestId:
+            type: string
+            identifier: true
+            syntheticIdentifier: true
+            writable: false
+            readable: false
+            required: false
+            description: 'Synthetic identifier; never serialized.'
+            openapiContext:
+                example: '0'
+
+        redirectUri:
+            type: string
+            writable: true
+            readable: false
+            required: true
+            description: 'Return address of the frontend. Must exactly match an approved redirect URI of the identity provider; custom schemes of mobile apps are allowed.'
+            openapiContext:
+                example: 'https://admin-tool.example.com/auth/callback'
+
+        codeChallenge:
+            type: string
+            writable: true
+            readable: false
+            required: true
+            description: 'PKCE code challenge: the base64url-encoded SHA-256 hash of a code verifier the frontend keeps (RFC 7636, method S256).'
+            openapiContext:
+                example: 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM'
+
+        authorizationUrl:
+            type: string
+            writable: false
+            readable: true
+            description: 'Authorization URL of the identity provider. Send the user to this URL.'
+            openapiContext:
+                example: 'https://keycloak.example.com/realms/spryker/protocol/openid-connect/auth?response_type=code&client_id=spryker-backend-api&state=kcb_3f9a&code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&code_challenge_method=S256'
+
+        state:
+            type: string
+            writable: false
+            readable: true
+            description: 'State value; the frontend stores it and rejects a callback with a different state.'
+            openapiContext:
+                example: 'kcb_3f9a1c2b7d4e5f60718293a4b5c6d7e8'

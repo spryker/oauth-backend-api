@@ -68,6 +68,38 @@ class OauthBackendApiConfig extends AbstractBundleConfig
 
     /**
      * Specification:
+     * - Error code returned when the authorization code of an identity provider did not produce a user token.
+     *
+     * @api
+     */
+    public const string RESPONSE_CODE_IDENTITY_PROVIDER_AUTHENTICATION_FAILED = '003';
+
+    /**
+     * Specification:
+     * - Error code returned when the identity provider is not enabled for the Backend API.
+     *
+     * @api
+     */
+    public const string RESPONSE_CODE_IDENTITY_PROVIDER_NOT_FOUND = '006';
+
+    /**
+     * Specification:
+     * - Error code returned when the redirect URI is not an approved redirect URI of the identity provider.
+     *
+     * @api
+     */
+    public const string RESPONSE_CODE_REDIRECT_URI_NOT_APPROVED = '007';
+
+    /**
+     * Specification:
+     * - Resource type of the authorization request of an external identity provider; also its synthetic identifier.
+     *
+     * @api
+     */
+    public const string RESOURCE_IDENTITY_PROVIDER_AUTHORIZATION_REQUESTS = 'identity-provider-authorization-requests';
+
+    /**
+     * Specification:
      * - Returns if conventional response code for OAuth flow is enabled.
      * - If True - forces returning 200 OK.
      * - If False - forces returning 201 CREATED.

@@ -1,0 +1,101 @@
+resource:
+    name: IdentityProviderAccessTokens
+    shortName: identity-provider-access-tokens
+    description: 'Finishes a Back Office user sign-in with an external identity provider and issues an access token.'
+
+    processor: Spryker\Glue\OauthBackendApi\Api\Backend\Processor\IdentityProviderAccessTokensBackendProcessor
+    paginationEnabled: false
+
+    operations:
+        - type: Post
+          uriTemplate: '/identity-providers/{identityProvider}/access-tokens'
+          description: 'Exchanges the authorization code of the identity provider for an access token with the same scopes as a password token of the user.'
+          read: false
+          uriVariables:
+              identityProvider:
+                  fromClass: IdentityProvidersBackendResource
+                  identifiers: [name]
+          normalizationContext:
+              gen_id: false
+          headers:
+              Cache-Control: no-store
+              Pragma: no-cache
+          openapiContext:
+              responses:
+                  201:
+                      description: 'Access token issued.'
+                  401:
+                      description: 'The sign-in failed: the identity provider rejected the code or the verifier, or no active user was resolved (code 003).'
+                      codes:
+                          - code: '003'
+                            description: 'Failed to authenticate user.'
+                  404:
+                      description: 'The identity provider is not enabled for the Backend API (code 006).'
+                      codes:
+                          - code: '006'
+                            description: 'Identity provider not found.'
+                  422:
+                      description: 'The redirect URI is not approved for the identity provider (code 007), or the request is invalid (code 901).'
+                      codes:
+                          - code: '007'
+                            description: 'Redirect URI is not approved for this identity provider.'
+                          - code: '901'
+                            description: 'Request validation failed.'
+                  429:
+                      description: 'Too many rejected sign-ins with the identity provider from the client IP (code 4401); the sign-in is temporarily blocked.'
+                      codes:
+                          - code: '4401'
+                            description: 'Too many login attempts. Please try again later.'
+
+    properties:
+        code:
+            type: string
+            writable: true
+            readable: false
+            required: true
+            description: 'Authorization code that the identity provider returned to the redirect URI.'
+            openapiContext:
+                example: 'b2f6c1d0-6a5c-4c55-9a52-1e2b3c4d5e6f.9f8e7d6c'
+
+        codeVerifier:
+            type: string
+            writable: true
+            readable: false
+            required: true
+            description: 'PKCE code verifier of the authorization request (RFC 7636).'
+            openapiContext:
+                example: 'dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk'
+
+        redirectUri:
+            type: string
+            writable: true
+            readable: false
+            required: true
+            description: 'The redirect URI of the authorization request.'
+            openapiContext:
+                example: 'https://admin-tool.example.com/auth/callback'
+
+        accessToken:
+            type: string
+            writable: false
+            readable: true
+            identifier: true
+            description: 'JWT access token for authenticating subsequent API requests'
+            openapiContext:
+                example: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9...'
+
+        tokenType:
+            type: string
+            writable: false
+            readable: true
+            description: 'Token type, always Bearer for OAuth 2.0'
+            openapiContext:
+                example: 'Bearer'
+
+        expiresIn:
+            type: integer
+            writable: false
+            readable: true
+            description: 'Token lifetime in seconds from issuance'
+            openapiContext:
+                example: 3600
